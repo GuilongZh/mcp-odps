@@ -5,13 +5,15 @@ description: |
   This skill executes SQL queries, lists tables, and inspects table schemas by running the odps_helper.py command-line script.
   Trigger this skill for requests like: querying ODPS data, listing MaxCompute tables, running SQL on ODPS, checking table structure,
   analyzing business data stored in ODPS, or any data exploration tasks involving Alibaba Cloud MaxCompute / ODPS.
+metadata:
+  { "openclaw": { "requires": { "bins": ["python"], "env": ["ALIYUN_ACCESS_ID", "ALIYUN_ACCESS_SECRET", "ALIYUN_PROJECT_NAME", "ALIYUN_END_POINT"] } } }
 ---
 
 ## Setup (First-time only)
 
 1. Copy the credential template and fill in your values:
    ```bash
-   cd skill/
+   cd mcp-odps/
    cp config.example.env .env
    # Edit .env with your Alibaba Cloud credentials
    ```
@@ -31,7 +33,7 @@ description: |
 Activate your Python environment first, then run all commands from the project root with:
 
 ```bash
-SCRIPT=skill/scripts/odps_helper.py
+SCRIPT=mcp-odps/scripts/odps_helper.py
 ```
 
 ### List tables
@@ -83,11 +85,11 @@ Partition filter is **required** for partitioned tables (partition column is usu
 SELECT * FROM table_name WHERE dt = '2024-01-01' LIMIT 100
 ```
 
-See `skill/references/odps_sql_guide.md` for a full SQL reference.
+See `mcp-odps/references/odps_sql_guide.md` for a full SQL reference.
 
 ## Error Handling
 
 - **`pyodps` not found** → Run install command in Setup step above
-- **Missing credentials** → Check that `skill/.env` exists and all four fields are filled in
+- **Missing credentials** → Check that `mcp-odps/.env` exists and all four fields are filled in
 - **Table not found** → Use `--list-tables --pattern` to find the correct name
 - **SQL syntax error** → Check the ODPS SQL differences table above; avoid MySQL/PostgreSQL-specific syntax
