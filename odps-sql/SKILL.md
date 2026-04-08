@@ -13,7 +13,7 @@ metadata:
 
 1. Copy the credential template and fill in your values:
    ```bash
-   cd mcp-odps/
+   cd odps-sql/
    cp config.example.env .env
    # Edit .env with your Alibaba Cloud credentials
    ```
@@ -33,7 +33,7 @@ metadata:
 Activate your Python environment first, then run all commands from the project root with:
 
 ```bash
-SCRIPT=mcp-odps/scripts/odps_helper.py
+SCRIPT=odps-sql/scripts/odps_helper.py
 ```
 
 ### List tables
@@ -85,11 +85,11 @@ Partition filter is **required** for partitioned tables (partition column is usu
 SELECT * FROM table_name WHERE dt = '2024-01-01' LIMIT 100
 ```
 
-See `mcp-odps/references/odps_sql_guide.md` for a full SQL reference.
+See `odps-sql/references/odps_sql_guide.md` for a full SQL reference.
 
 ## Error Handling
 
 - **`pyodps` not found** → Run install command in Setup step above
-- **Missing credentials** → Check that `mcp-odps/.env` exists and all four fields are filled in
+- **Missing credentials** → Check that `odps-sql/.env` exists and all four fields are filled in
 - **Table not found** → Use `--list-tables --pattern` to find the correct name
 - **SQL syntax error** → Check the ODPS SQL differences table above; avoid MySQL/PostgreSQL-specific syntax
